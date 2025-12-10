@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Primary Meta Tags -->
+  <title>Profit Calculator - TCL</title>
+  <meta name="title" content="Profit Calculator - TCL" />
+  <meta name="description" content="Profit Calculator by Kenijan (TCL) - Calculate profit, ROI, and leverage trading results instantly." />
+  <meta name="keywords" content="Profit Calculator, TCL, Kenijan, Trading, ROI Calculator, Crypto Calculator" />
+  <meta name="author" content="Kenijan - TCL" />
+  <!-- Open Graph  -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://profit-calculator-tcl.web.app/" />
+  <meta property="og:title" content="Profit Calculator - TCL" />
+  <meta property="og:description" content="Profit Calculator by Kenijan (TCL) - Calculate profit, ROI, and leverage trading results instantly." />
+  <meta property="og:image" content="https://profit-calculator-tcl.web.app/og-image.png" />
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://profit-calculator-tcl.web.app/" />
+  <meta name="twitter:title" content="Profit Calculator - TCL" />
+  <meta name="twitter:description" content="Profit Calculator by Kenijan (TCL) - Calculate profit, ROI, and leverage trading results instantly." />
+  <meta name="twitter:image" content="https://profit-calculator-tcl.web.app/og-image.png" />
+  <meta name="robots" content="index, follow">
+  <meta name="googlebot" content="index, follow">
+  <!-- Favicon -->
+  <link rel="shortcut icon" href="images/favicon.ico">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <style>
+    :root {
+      --bg-light: #f5f5f5;
+      --bg-dark: #0f172a;
+      --card-light: #ffffff;
+      --card-dark: #111827;
+      --text-light: #0b0f19;
+      --text-dark: #e2e8f0;
+      --muted-light: #475569;
+      --muted-dark: #94a3b8;
+      --accent: #2563eb;
+      --good: #10b981;
+      --bad: #ef4444;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      background: var(--bg-light);
+      color: var(--text-light);
+      padding: 24px;
+      margin: 0;
+      transition:  0.3s, color 0.3s;
+    }
+    body.dark { background: var(--bg-dark); color: var(--text-dark); }
+
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      background: var(--card-light);
+      padding: 24px;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.08);
+      transition:  0.3s;
+    }
+    body.dark .container { background: var(--card-dark); }
+
+    h1 { margin: 0 0 16px; font-size: 28px; text-align: center; color: #257cfe; }
+    label { display:block; font-size: 14px; margin: 10px 0 6px; }
+
+    input, select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      outline: none;
+      font-size: 15px;
+      background: inherit;
+      color: inherit;
+      transition: border 0.3s,  0.3s, color 0.3s;
+    }
+    .pnl{
+      color: #334155;
+    }
+    body.dark .pnl{
+      color: #d6d6d6;
+    }
+    body.dark input, body.dark select { border: 1px solid #334155; background: #1e293b; color: var(--text-dark); }
+    input:focus, select:focus { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(37,99,235,.2); }
+
+    .row { display:grid; grid-template-columns: 1fr 1fr; gap:12px; }
+
+    .btn {
+      width: 100%;
+      padding: 12px 16px;
+      margin-top: 14px;
+      border: none;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      transition:  0.3s, color 0.3s;
+    }
+    .primary { background: #0b63e3; color:white; }
+    .muted { background: #e2e8f0; color:#111; }
+    body.dark .muted { background: #334155; color:white; }
+
+    .result { margin-top: 16px; padding:14px; background:#eff6ff; border-radius:10px; font-size: 15px; white-space: pre-line; }
+    body.dark .result { background: #1e3a8a; color: #cbd5e1; }
+
+    .meta { margin-top: 10px; font-size: 13px; line-height:1.5; }
+    .good { color: var(--good); font-weight:700; }
+    .bad { color: var(--bad); font-weight:700; }
+    details { margin-top: 10px; }
+    body.dark summary { color:#cbd5e1; }
+
+    @media (max-width: 600px) { .row { grid-template-columns: 1fr; } h1 { font-size: 22px; } .container { padding: 16px; } }
+    @media (min-width: 601px) and (max-width: 900px) { .container { max-width: 700px; } h1 { font-size: 26px; } }
+    @media (min-width: 901px) { .container { max-width: 800px; } h1 { font-size: 30px; } }
+
+    .theme-toggle {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: #e0e1e1;
+      color: #111;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      border: none;
+    }
+    body.dark .theme-toggle { background: #334155; color: #f8fafc; }
+  </style>
+</head>
+<body>
+  <button class="theme-toggle" onclick="toggleTheme()">☾ Dark</button>
+
+  <div class="container">
+    <h1>Profit Calculator</h1>
+    <form id="calcForm" onsubmit="event.preventDefault(); calculateProfit();">
+      <label>Position Side</label>
+      <select id="side">
+        <option value="long">Long</option>
+        <option value="short">Short</option>
+      </select>
+
+      <div class="row">
+        <div>
+          <label>Entry Price</label>
+          <input type="number" step="any" id="entry" required />
+        </div>
+        <div>
+          <label>Exit Price</label>
+          <input type="number" step="any" id="exit" required />
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label>Leverage (x)</label>
+          <input type="number" step="any" id="leverage" value="1" required />
+        </div>
+        <div>
+          <label>Cost / Margin (USDT)</label>
+          <input type="number" step="any" id="cost" value="10" required />
+        </div>
+      </div>
+
+      <label>Optional: Position Size Override (USDT)</label>
+      <input type="number" step="any" id="positionSize" placeholder="If set, we ignore Cost×Leverage" />
+
+      <div class="row">
+        <div>
+          <label>Fee rate (% per side)</label>
+          <input type="number" step="any" id="feeRate" value="0" />
+        </div>
+        <div>
+          <label>Round to decimals</label>
+          <input type="number" step="1" id="decimals" value="2" />
+        </div>
+      </div>
+
+      <button class="btn primary" type="submit">Calculate</button>
+      <button class="btn muted" type="button" onclick="resetForm()">Reset</button>
+    </form>
+
+    <div id="result" class="result" style="display:none"></div>
+    <div id="meta" class="meta"></div>
+
+    <button class="btn primary" type="button" onclick="shareWhatsApp()">Share on WhatsApp</button>
+
+    <details>
+      <summary>Formulae</summary>
+      <div class="meta">
+        <div>Notional = <code>PositionSize</code> (override) or <code>Cost × Leverage</code></div>
+        <div>Qty = <code>Notional ÷ Entry</code></div>
+        <div>ΔPrice = <code>(Exit - Entry)</code> for Long, <code>(Entry - Exit)</code> for Short</div>
+        <div>Gross PnL = <code>Qty × ΔPrice</code> = <code>Notional × (ΔPrice ÷ Entry)</code></div>
+        <div>Fees ≈ <code>Notional × FeeRate × 2</code> (open + close)</div>
+        <div>Net PnL = <code>Gross PnL − Fees</code></div>
+        <div>ROI% = <code>(Net PnL ÷ Cost) × 100</code></div>
+      </div>
+    </details>
+  </div>
+
+  <script>
+    function n(v,d=2){return Number(v).toFixed(d);}
+
+    let netProfitGlobal = 0, roiGlobal = 0;
+
+    function calculateProfit() {
+      const entry = parseFloat(document.getElementById('entry').value);
+      const exit = parseFloat(document.getElementById('exit').value);
+      const leverage = parseFloat(document.getElementById('leverage').value);
+      const cost = parseFloat(document.getElementById('cost').value);
+      const side = document.getElementById('side').value;
+      const posOverride = parseFloat(document.getElementById('positionSize').value);
+      const feeRatePct = parseFloat(document.getElementById('feeRate').value) || 0;
+      const decimals = Math.max(0, parseInt(document.getElementById('decimals').value) || 2);
+
+      if ([entry, exit, leverage, cost].some(Number.isNaN) || entry <= 0 || leverage <= 0 || cost <= 0) {
+        alert('Please enter valid positive numbers for Entry, Exit, Leverage and Cost.');
+        return;
+      }
+
+      const notional = Number.isNaN(posOverride) || posOverride <= 0 ? (cost * leverage) : posOverride;
+      const qty = notional / entry;
+
+      const priceDelta = side === 'long' ? (exit - entry) : (entry - exit);
+      const grossPnl = qty * priceDelta;
+      const totalFees = notional * (feeRatePct / 100) * 2;
+      const netPnl = grossPnl - totalFees;
+      const roi = (netPnl / cost) * 100;
+      netProfitGlobal = netPnl;
+      roiGlobal = roi;
+      const isProfit = netPnl >= 0;
+      const signClass = isProfit ? 'good' : 'bad';
+
+      const res = document.getElementById('result');
+      res.style.display = 'block';
+      res.innerHTML = `
+        <div><strong>Profit/Loss (Net):</strong> <span class="${signClass}">${n(netPnl, decimals)} USDT</span>
+        <strong>ROI:</strong> ${n(roi, 2)}%
+        <span class='pnl'>(Gross PnL: ${n(grossPnl, decimals)} USDT, Fees: ${n(totalFees, decimals)} USDT)</span></div>
+      `;
+
+      document.getElementById('meta').innerHTML = `
+        Notional: ${n(notional, 2)} USDT · Qty: ${n(qty, 6)} coin · ΔPrice: ${n(priceDelta, 6)}
+      `;
+    }
+
+    function resetForm(){
+      document.getElementById('calcForm').reset();
+      document.getElementById('result').style.display="none";
+      document.getElementById('result').innerHTML='';
+      document.getElementById('meta').innerHTML='';
+      netProfitGlobal = 0; roiGlobal = 0;
+    }
+
+    function toggleTheme(){
+      document.body.classList.toggle("dark");
+      const btn=document.querySelector(".theme-toggle");
+      if(document.body.classList.contains("dark")){
+        btn.textContent="☀ Light"; localStorage.setItem("theme","dark");
+      } else { btn.textContent="☾ Dark"; localStorage.setItem("theme","light"); }
+    }
+
+    window.onload=()=>{if(localStorage.getItem("theme")==="dark"){document.body.classList.add("dark");document.querySelector(".theme-toggle").textContent="☀ Light";}}
+
+    function shareWhatsApp(){
+      const entry=document.getElementById('entry').value;
+      const exit=document.getElementById('exit').value;
+      const leverage=document.getElementById('leverage').value;
+      const cost=document.getElementById('cost').value;
+
+      if(!entry||!exit||!leverage||!cost){
+        alert("Calculate profit first!"); return;
+      }
+
+      const profitEmoji = netProfitGlobal >=0 ? "▲ Profit" : "▼ Loss";
+      const roiEmoji = netProfitGlobal >=0 ? "▴ ROI" : "▾ ROI";
+
+      const message=`
+»»——————————⍟——————————««
+Entry Price : ${entry} $
+Exit Price  : ${exit} $
+Leverage    : ${leverage}x
+Cost        : ${cost} $
+
+${profitEmoji.padEnd(12)}: ${netProfitGlobal.toFixed(2)} USDT
+${roiEmoji.padEnd(12)}: ${roiGlobal.toFixed(2)}％%
+Enjoy your trading!
+»»——————————⍟——————————««`;
+
+      const url="https://wa.me/?text="+encodeURIComponent(message);
+      window.open(url,"_blank");
+    }
+  </script>
+</body>
+</html>
